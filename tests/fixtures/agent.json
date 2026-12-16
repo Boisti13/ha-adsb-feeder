@@ -1,0 +1,73 @@
+{
+ "schema": 1,
+ "agent": "0.1.0",
+ "t": 1797419498.8912487,
+ "host_name": "feeder",
+ "stick": true,
+ "decoder_running": true,
+ "host": {
+  "cpu_temp_c": 38.6,
+  "cpu_pct": 9.1,
+  "load_1": 1.37,
+  "mem_used_pct": 55.7,
+  "disk_used_pct": 12.9,
+  "uptime_s": 56056,
+  "wifi_dbm": -71.0,
+  "throttled": 0
+ },
+ "feeds": [
+  {
+   "network": "adsb.fi",
+   "host": "feed.adsb.fi",
+   "port": 30004,
+   "connected": true,
+   "bytes_per_s": 6120
+  },
+  {
+   "network": "adsb.lol",
+   "host": "in.adsb.lol",
+   "port": 30004,
+   "connected": true,
+   "bytes_per_s": 6125
+  },
+  {
+   "network": "ADS-B Exchange",
+   "host": "feed1.adsbexchange.com",
+   "port": 30004,
+   "connected": true,
+   "bytes_per_s": 6111
+  }
+ ],
+ "mlat": [
+  {
+   "network": "ADS-B Exchange",
+   "server": "feed.adsbexchange.com:31090",
+   "state": "active"
+  },
+  {
+   "network": "adsb.fi",
+   "server": "feed.adsb.fi:31090",
+   "state": "active"
+  },
+  {
+   "network": "adsb.lol",
+   "server": "in.adsb.lol:31090",
+   "state": "active"
+  }
+ ],
+ "remote": {
+  "t": 1797419468.8911185,
+  "networks": {
+   "adsb.fi": {
+    "feeding": true,
+    "messages_per_s": 223.998,
+    "mlat": true
+   },
+   "adsb.lol": {
+    "feeding": true,
+    "messages_per_s": 224.044,
+    "mlat": true
+   }
+  }
+ }
+}

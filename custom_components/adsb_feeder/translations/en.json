@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ADS-B feeder",
+        "description": "Address of the feeder's web server (where its tar1090 map is). The readsb data folder is found by itself.",
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "IP address or host name, e.g. 192.168.1.50, or the map's address, e.g. http://192.168.1.50:8080/"
+        }
+      },
+      "reconfigure": {
+        "title": "Change the address",
+        "data": {
+          "host": "Address"
+        },
+        "data_description": {
+          "host": "IP address or host name, or the map's address"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Nothing answers at this address.",
+      "not_readsb": "Something answers there, but no readsb statistics (stats.json) were found. Enter the map's address, e.g. http://192.168.1.50/tar1090/.",
+      "unknown": "Unexpected error, see the log."
+    },
+    "abort": {
+      "already_configured": "This feeder is already set up.",
+      "reconfigure_successful": "Address updated.",
+      "wrong_feeder": "That address belongs to a different feeder."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Poll interval"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "messages": {
+        "name": "Messages"
+      },
+      "aircraft": {
+        "name": "Aircraft"
+      },
+      "aircraft_with_position": {
+        "name": "Aircraft with position"
+      },
+      "aircraft_mlat": {
+        "name": "MLAT aircraft"
+      },
+      "max_range": {
+        "name": "Maximum range"
+      },
+      "signal": {
+        "name": "Signal"
+      },
+      "peak_signal": {
+        "name": "Peak signal"
+      },
+      "noise": {
+        "name": "Noise"
+      },
+      "strong_signals": {
+        "name": "Strong signals"
+      },
+      "gain": {
+        "name": "Gain"
+      },
+      "cpu_temperature": {
+        "name": "CPU temperature"
+      },
+      "cpu_usage": {
+        "name": "CPU usage"
+      },
+      "memory_usage": {
+        "name": "Memory usage"
+      },
+      "disk_usage": {
+        "name": "Disk usage"
+      },
+      "wifi_signal": {
+        "name": "Wi-Fi signal"
+      },
+      "last_boot": {
+        "name": "Last boot"
+      }
+    },
+    "binary_sensor": {
+      "receiving": {
+        "name": "Receiving"
+      },
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "problems": {
+            "name": "Problems"
+          }
+        }
+      },
+      "feed": {
+        "name": "Feed {network}"
+      },
+      "mlat": {
+        "name": "MLAT {network}"
+      },
+      "stick": {
+        "name": "SDR stick"
+      },
+      "under_voltage": {
+        "name": "Under-voltage"
+      },
+      "throttled": {
+        "name": "Throttled"
+      }
+    }
+  }
+}

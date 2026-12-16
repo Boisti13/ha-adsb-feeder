@@ -1,0 +1,125 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "ADS-B-Feeder",
+        "description": "Adresse des Webservers des Feeders (wo seine tar1090-Karte liegt). Den Datenordner von readsb findet die Integration selbst.",
+        "data": {
+          "host": "Adresse"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname, z. B. 192.168.1.50, oder die Adresse der Karte, z. B. http://192.168.1.50:8080/"
+        }
+      },
+      "reconfigure": {
+        "title": "Adresse ändern",
+        "data": {
+          "host": "Adresse"
+        },
+        "data_description": {
+          "host": "IP-Adresse oder Hostname, oder die Adresse der Karte"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Unter dieser Adresse antwortet nichts.",
+      "not_readsb": "Dort antwortet etwas, aber ohne readsb-Statistik (stats.json). Gib die Adresse der Karte ein, z. B. http://192.168.1.50/tar1090/.",
+      "unknown": "Unerwarteter Fehler, siehe Protokoll."
+    },
+    "abort": {
+      "already_configured": "Dieser Feeder ist schon eingerichtet.",
+      "reconfigure_successful": "Adresse geändert.",
+      "wrong_feeder": "Diese Adresse gehört zu einem anderen Feeder."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "messages": {
+        "name": "Nachrichten"
+      },
+      "aircraft": {
+        "name": "Flugzeuge"
+      },
+      "aircraft_with_position": {
+        "name": "Flugzeuge mit Position"
+      },
+      "aircraft_mlat": {
+        "name": "MLAT-Flugzeuge"
+      },
+      "max_range": {
+        "name": "Maximale Reichweite"
+      },
+      "signal": {
+        "name": "Signal"
+      },
+      "peak_signal": {
+        "name": "Spitzensignal"
+      },
+      "noise": {
+        "name": "Rauschen"
+      },
+      "strong_signals": {
+        "name": "Starke Signale"
+      },
+      "gain": {
+        "name": "Verstärkung"
+      },
+      "cpu_temperature": {
+        "name": "CPU-Temperatur"
+      },
+      "cpu_usage": {
+        "name": "CPU-Auslastung"
+      },
+      "memory_usage": {
+        "name": "Speicherauslastung"
+      },
+      "disk_usage": {
+        "name": "Speicherplatz belegt"
+      },
+      "wifi_signal": {
+        "name": "WLAN-Signal"
+      },
+      "last_boot": {
+        "name": "Letzter Start"
+      }
+    },
+    "binary_sensor": {
+      "receiving": {
+        "name": "Empfang"
+      },
+      "problem": {
+        "name": "Problem",
+        "state_attributes": {
+          "problems": {
+            "name": "Probleme"
+          }
+        }
+      },
+      "feed": {
+        "name": "Feed {network}"
+      },
+      "mlat": {
+        "name": "MLAT {network}"
+      },
+      "stick": {
+        "name": "SDR-Stick"
+      },
+      "under_voltage": {
+        "name": "Unterspannung"
+      },
+      "throttled": {
+        "name": "Gedrosselt"
+      }
+    }
+  }
+}

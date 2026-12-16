@@ -1,0 +1,77 @@
+{
+  "entity": {
+    "sensor": {
+      "messages": {
+        "default": "mdi:message-processing"
+      },
+      "aircraft": {
+        "default": "mdi:airplane"
+      },
+      "aircraft_with_position": {
+        "default": "mdi:airplane-marker"
+      },
+      "aircraft_mlat": {
+        "default": "mdi:vector-triangle"
+      },
+      "max_range": {
+        "default": "mdi:radar"
+      },
+      "signal": {
+        "default": "mdi:signal"
+      },
+      "peak_signal": {
+        "default": "mdi:signal-cellular-3"
+      },
+      "noise": {
+        "default": "mdi:waveform"
+      },
+      "strong_signals": {
+        "default": "mdi:signal-variant"
+      },
+      "gain": {
+        "default": "mdi:tune-vertical"
+      },
+      "cpu_usage": {
+        "default": "mdi:cpu-64-bit"
+      },
+      "memory_usage": {
+        "default": "mdi:memory"
+      },
+      "disk_usage": {
+        "default": "mdi:micro-sd"
+      },
+      "last_boot": {
+        "default": "mdi:restart"
+      }
+    },
+    "binary_sensor": {
+      "receiving": {
+        "default": "mdi:access-point",
+        "state": {
+          "off": "mdi:access-point-off"
+        }
+      },
+      "feed": {
+        "default": "mdi:cloud-upload",
+        "state": {
+          "off": "mdi:cloud-off-outline"
+        }
+      },
+      "mlat": {
+        "default": "mdi:vector-triangle"
+      },
+      "stick": {
+        "default": "mdi:usb-flash-drive",
+        "state": {
+          "off": "mdi:usb-flash-drive-outline"
+        }
+      },
+      "under_voltage": {
+        "default": "mdi:flash-triangle"
+      },
+      "throttled": {
+        "default": "mdi:speedometer-slow"
+      }
+    }
+  }
+}

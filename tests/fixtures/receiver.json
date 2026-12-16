@@ -1,0 +1,13 @@
+{
+ "refresh": 1000,
+ "history": 1,
+ "lat": 52.0907,
+ "lon": 5.1214,
+ "jaeroTimeout": 33.0,
+ "readsb": true,
+ "dbServer": true,
+ "binCraft": true,
+ "zstd": true,
+ "outlineJson": true,
+ "version": "3.16.22 wiedehopf git: v3.16.22 (committed: Sun Nov 29 18:50:29 2026 0000)"
+}

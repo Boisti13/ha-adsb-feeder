@@ -1,0 +1,16 @@
+# Changelog
+
+## Unreleased
+
+### Added
+
+- First version: Home Assistant integration for any readsb feeder (own
+  install, ADSB.im, Ultrafeeder), set up in the UI by address.
+- Reception sensors from `stats.json`, a connectivity sensor per feed from
+  `stats.prom`, *Receiving* and a *Problem* sensor that lists what is wrong.
+- Optional agent (`agent/`, stdlib Python, systemd): MLAT per network, SDR
+  stick, CPU temperature and load, memory, disk, Wi-Fi, last boot, Raspberry
+  Pi under-voltage and throttling, and whether adsb.fi / adsb.lol see the
+  feed and MLAT.
+- Reconfigure, poll interval option, diagnostics (position redacted),
+  English and German.

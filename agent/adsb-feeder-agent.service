@@ -1,0 +1,23 @@
+[Unit]
+Description=ADS-B feeder agent (status for Home Assistant's ADS-B Feeder integration)
+Documentation=https://github.com/Boisti13/ha-adsb-feeder
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=-/etc/default/adsb-feeder-agent
+ExecStart=/usr/bin/python3 /usr/local/lib/adsb-feeder-agent/adsb_feeder_agent.py
+Restart=always
+RestartSec=10
+DynamicUser=yes
+# vcgencmd (Raspberry Pi power flags) needs the video group
+SupplementaryGroups=video
+StateDirectory=adsb-feeder-agent
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+Nice=10
+
+[Install]
+WantedBy=multi-user.target
