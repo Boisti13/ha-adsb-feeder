@@ -22,6 +22,11 @@ standard files and the agent's document.
   `~/.venvs/sprout-track-ha-min/bin/python -m pytest -q` (HA 2025.8,
   `hacs.json`) and `shellcheck -S warning agent/install.sh`. GitHub runs
   the same plus hassfest and HACS (`validate.yml`).
+- **Screenshots only from made-up data** (`scripts/fake_feeder.py`, README
+  *Screenshots*), never from a real feeder or the owner's Home Assistant;
+  the test Home Assistant to use is in `homelab.md`. Look at every PNG
+  before committing; keep `examples/dashboard-view.yaml` and the
+  screenshots in step.
 - Entities: `has_entity_name`, translation keys, English and German in
   `translations/`. A new entity gets a translation, an icon in
   `icons.json` and a test.

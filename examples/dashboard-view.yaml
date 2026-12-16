@@ -1,0 +1,310 @@
+# Example view for the ADS-B Feeder integration (built-in cards only).
+# Dashboard → ⋮ → Edit → ⋮ → Raw configuration editor, and add it under views:
+# — or create a new view and paste its YAML.
+# Replace "feeder" in the entity IDs with your device's name (Settings →
+# Devices → your feeder). The feed and MLAT entities are named after the
+# networks you feed; the Raspberry Pi section needs the agent.
+title: ADS-B
+path: adsb
+icon: mdi:radar
+type: sections
+max_columns: 4
+badges:
+- type: entity
+  entity: sensor.feeder_aircraft
+  name: Aircraft
+  show_name: true
+  icon: mdi:airplane
+  color: blue
+- type: entity
+  entity: sensor.feeder_messages
+  name: Messages
+  show_name: true
+  color: blue
+- type: entity
+  entity: sensor.feeder_maximum_range
+  name: Range
+  show_name: true
+  color: blue
+sections:
+- type: grid
+  cards:
+  - type: heading
+    heading: Reception
+    icon: mdi:radar
+    badges:
+    - type: entity
+      entity: binary_sensor.feeder_receiving
+      show_state: true
+      show_icon: true
+      color: green
+  - type: tile
+    entity: binary_sensor.feeder_problem
+    name: Problem
+    grid_options:
+      columns: 12
+    color: red
+    state_content:
+    - state
+    - problems
+  - type: tile
+    entity: sensor.feeder_messages
+    name: Messages
+    grid_options:
+      columns: 12
+    icon: mdi:message-processing
+    color: blue
+    features_position: inline
+    features:
+    - type: trend-graph
+      hours_to_show: 24
+  - type: tile
+    entity: sensor.feeder_aircraft
+    name: Aircraft
+    grid_options:
+      columns: 6
+    icon: mdi:airplane
+    color: blue
+  - type: tile
+    entity: sensor.feeder_aircraft_with_position
+    name: With position
+    grid_options:
+      columns: 6
+    icon: mdi:map-marker
+    color: blue
+  - type: tile
+    entity: sensor.feeder_mlat_aircraft
+    name: By MLAT
+    grid_options:
+      columns: 6
+    icon: mdi:vector-triangle
+    color: blue
+  - type: tile
+    entity: sensor.feeder_maximum_range
+    name: Max. range
+    grid_options:
+      columns: 6
+    icon: mdi:radius-outline
+    color: blue
+  - type: heading
+    heading: Signal
+    heading_style: subtitle
+  - type: tile
+    entity: sensor.feeder_signal
+    name: Signal
+    grid_options:
+      columns: 6
+    color: teal
+  - type: tile
+    entity: sensor.feeder_noise
+    name: Noise
+    grid_options:
+      columns: 6
+    color: teal
+  - type: tile
+    entity: sensor.feeder_peak_signal
+    name: Peak
+    grid_options:
+      columns: 6
+    color: teal
+  - type: tile
+    entity: sensor.feeder_strong_signals
+    name: Strong signals
+    grid_options:
+      columns: 6
+    color: amber
+  - type: tile
+    entity: sensor.feeder_gain
+    name: Gain
+    grid_options:
+      columns: 12
+    color: teal
+- type: grid
+  cards:
+  - type: heading
+    heading: Feeds
+    icon: mdi:upload-network
+  - type: tile
+    entity: binary_sensor.feeder_feed_adsb_fi
+    name: adsb.fi
+    grid_options:
+      columns: 12
+    color: green
+  - type: tile
+    entity: binary_sensor.feeder_feed_adsb_lol
+    name: adsb.lol
+    grid_options:
+      columns: 12
+    color: green
+  - type: tile
+    entity: binary_sensor.feeder_feed_ads_b_exchange
+    name: ADS-B Exchange
+    grid_options:
+      columns: 12
+    color: green
+  - type: heading
+    heading: MLAT
+    heading_style: subtitle
+  - type: tile
+    entity: binary_sensor.feeder_mlat_adsb_fi
+    name: adsb.fi
+    grid_options:
+      columns: 4
+    color: green
+  - type: tile
+    entity: binary_sensor.feeder_mlat_adsb_lol
+    name: adsb.lol
+    grid_options:
+      columns: 4
+    color: green
+  - type: tile
+    entity: binary_sensor.feeder_mlat_ads_b_exchange
+    name: ADSBx
+    grid_options:
+      columns: 4
+    color: green
+- type: grid
+  cards:
+  - type: heading
+    heading: Raspberry Pi
+    icon: mdi:raspberry-pi
+    badges:
+    - type: entity
+      entity: sensor.feeder_wi_fi_signal
+      show_state: true
+      show_icon: true
+      color: teal
+  - type: tile
+    entity: sensor.feeder_cpu_temperature
+    name: CPU temperature
+    grid_options:
+      columns: 12
+    icon: mdi:thermometer
+    color: deep-orange
+    features_position: inline
+    features:
+    - type: trend-graph
+      hours_to_show: 24
+  - type: tile
+    entity: sensor.feeder_cpu_usage
+    name: CPU
+    grid_options:
+      columns: 12
+    icon: mdi:cpu-64-bit
+    color: teal
+    features_position: inline
+    features:
+    - type: bar-gauge
+      min: 0
+      max: 100
+  - type: tile
+    entity: sensor.feeder_memory_usage
+    name: Memory
+    grid_options:
+      columns: 12
+    icon: mdi:memory
+    color: teal
+    features_position: inline
+    features:
+    - type: bar-gauge
+      min: 0
+      max: 100
+  - type: tile
+    entity: sensor.feeder_disk_usage
+    name: SD card
+    grid_options:
+      columns: 12
+    icon: mdi:micro-sd
+    color: teal
+    features_position: inline
+    features:
+    - type: bar-gauge
+      min: 0
+      max: 100
+  - type: tile
+    entity: binary_sensor.feeder_sdr_stick
+    name: SDR stick
+    grid_options:
+      columns: 6
+    color: green
+  - type: tile
+    entity: sensor.feeder_last_boot
+    name: Last boot
+    grid_options:
+      columns: 6
+    color: teal
+    icon: mdi:restart
+  - type: tile
+    entity: binary_sensor.feeder_under_voltage
+    name: Under-voltage
+    grid_options:
+      columns: 6
+    color: red
+  - type: tile
+    entity: binary_sensor.feeder_throttled
+    name: Throttled
+    grid_options:
+      columns: 6
+    color: red
+- type: grid
+  column_span: 2
+  cards:
+  - type: heading
+    heading: History
+    icon: mdi:chart-line
+  - type: history-graph
+    title: Aircraft – 24 h
+    hours_to_show: 24
+    entities:
+    - entity: sensor.feeder_aircraft
+      name: Aircraft
+      color: blue
+    - entity: sensor.feeder_aircraft_with_position
+      name: With position
+      color: teal
+    - entity: sensor.feeder_mlat_aircraft
+      name: MLAT
+      color: purple
+    grid_options:
+      columns: full
+      rows: 5
+  - type: history-graph
+    title: Messages – 24 h
+    hours_to_show: 24
+    entities:
+    - entity: sensor.feeder_messages
+      name: Messages/s
+      color: blue
+    grid_options:
+      columns: 6
+      rows: 4
+  - type: history-graph
+    title: Range – 24 h
+    hours_to_show: 24
+    entities:
+    - entity: sensor.feeder_maximum_range
+      name: Max. range
+      color: indigo
+    grid_options:
+      columns: 6
+      rows: 4
+  - type: history-graph
+    title: CPU temperature – 24 h
+    hours_to_show: 24
+    entities:
+    - entity: sensor.feeder_cpu_temperature
+      name: CPU
+      color: deep-orange
+    grid_options:
+      columns: 6
+      rows: 4
+  - type: history-graph
+    title: Wi-Fi – 24 h
+    hours_to_show: 24
+    entities:
+    - entity: sensor.feeder_wi_fi_signal
+      name: Signal
+      color: teal
+    grid_options:
+      columns: 6
+      rows: 4

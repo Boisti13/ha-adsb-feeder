@@ -13,6 +13,13 @@ well the receiver hears aircraft, whether each feed to the aggregators
 (adsb.fi, adsb.lol, ADS-B Exchange, …) is up, whether MLAT runs, and how
 the computer under it is doing — all as one device.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/dashboard-dark.png">
+  <img alt="A dashboard view with the integration's entities: reception, feeds, MLAT, the Raspberry Pi and history" src="docs/screenshots/dashboard.png">
+</picture>
+
+*The [example view](examples/dashboard-view.yaml), built from Home Assistant's own cards. All values in the screenshots are made up.*
+
 ## Highlights
 
 - **Works with any readsb feeder**: enter the address of its map; the
@@ -43,6 +50,8 @@ the computer under it is doing — all as one device.
 
 Needs Home Assistant 2025.8 or later. A feeder can be added once per
 readsb.
+
+<img alt="The integration page with one feeder" src="docs/screenshots/integration.png" width="640">
 
 ## The agent (optional)
 
@@ -183,6 +192,8 @@ since boot. `connected` is `null` where the connection can't be seen
 
 One device per feeder, named after its host name.
 
+<img alt="The device page: device info and the sensors" src="docs/screenshots/device.png" width="425" align="right">
+
 | Entity | Type | What |
 |---|---|---|
 | Messages | sensor | valid messages per second, last minute |
@@ -204,10 +215,17 @@ One device per feeder, named after its host name.
 
 While readsb's statistics are older than 5 minutes its sensors are
 *unavailable*; while the agent is silent for 3 minutes, its sensors are.
+<br clear="right">
 
 ## Example
 
-Tell me when the feeder has a problem for 10 minutes:
+**A dashboard view**: [`examples/dashboard-view.yaml`](examples/dashboard-view.yaml)
+is the view in the screenshot (Reception, Feeds, MLAT, Raspberry Pi,
+History), with Home Assistant's built-in cards only. Open a dashboard →
+*Edit* → ⋮ → *Raw configuration editor*, add it under `views:`, and replace
+`feeder` in the entity IDs with your device's name.
+
+**An automation**: tell me when the feeder has a problem for 10 minutes:
 
 ```yaml
 triggers:
@@ -236,6 +254,10 @@ connected, 0 = down).
 |---|---|
 | `custom_components/adsb_feeder/` | the integration |
 | `agent/` | the agent (`adsb_feeder_agent.py`), its systemd unit and installer |
+| `examples/dashboard-view.yaml` | the example dashboard view |
+| `scripts/fake_feeder.py` | a made-up feeder and agent for screenshots and trying it out |
+| `scripts/screenshots.js` | the README screenshots (Playwright) |
+| `docs/screenshots/` | the README screenshots |
 | `tests/` | pytest with `pytest-homeassistant-custom-component`, recorded readsb files and agent document |
 | `.github/workflows/validate.yml` | hassfest, HACS, ruff, tests on the newest and the oldest supported Home Assistant |
 
@@ -246,4 +268,16 @@ python -m venv .venv && .venv/bin/pip install -r requirements_test.txt
 .venv/bin/ruff check . && .venv/bin/ruff format --check .
 .venv/bin/pytest -q
 python3 agent/adsb_feeder_agent.py --once --no-remote --state /tmp/mlat.json   # the agent's document on this machine
+```
+
+### Screenshots
+
+Only from made-up data, never from a real feeder: run
+`FAKE_SPEED=6 python3 scripts/fake_feeder.py` next to a test Home Assistant,
+add the integration there with `127.0.0.1:8090`, put the example view on a
+dashboard at `/dashboard-adsb/adsb` and let it collect history for a while,
+then
+
+```bash
+HA_URL=http://… HA_TOKEN=<long-lived token> DEVICE_ID=<the feeder's device id> node scripts/screenshots.js
 ```

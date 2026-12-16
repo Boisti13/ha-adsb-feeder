@@ -14,3 +14,10 @@
   feed and MLAT.
 - Reconfigure, poll interval option, diagnostics (position redacted),
   English and German.
+- Example dashboard view (`examples/dashboard-view.yaml`), README
+  screenshots, the agent documented in full.
+
+### Under the hood
+
+- `scripts/fake_feeder.py` (made-up feeder and agent) and
+  `scripts/screenshots.js` for the README screenshots.
