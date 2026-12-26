@@ -33,7 +33,7 @@ import threading
 import time
 import urllib.request
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 SCHEMA = 1
 DEFAULT_PORT = 30180
 REMOTE_EVERY = 300  # s between questions to the networks' APIs
