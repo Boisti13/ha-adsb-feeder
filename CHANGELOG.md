@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.1.1 — 2026-12-26
+
+### Under the hood
+
+- Tests pin `habluetooth<10`: 10.0 renamed `util.recover_adapter`, which
+  pytest-homeassistant-custom-component's Bluetooth fixture still patches
+  (the weekly check on 2026-12-21 failed on it).
+
 ## v0.1.0 — 2026-12-16
 
 ### Added
