@@ -1,5 +1,20 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- *Reconfigure* accepts a new address. It refused every one with "That
+  address belongs to a different feeder"; now only an address another
+  entry already uses is refused. Entities, device and history stay.
+
+### Under the hood
+
+- Entity and device IDs come from the config entry instead of the address
+  (config entry version 2). Existing entries are migrated at the first
+  start and keep their entity IDs and history; going back to v0.1.x
+  afterwards needs the feeder removed and added again.
+
 ## v0.1.1 — 2026-12-26
 
 ### Under the hood

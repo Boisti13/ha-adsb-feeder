@@ -6,6 +6,7 @@ from homeassistant import config_entries
 from homeassistant.const import CONF_HOST
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
+from homeassistant.helpers import device_registry as dr, entity_registry as er
 import pytest
 from pytest_homeassistant_custom_component.common import MockConfigEntry
 from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClientMocker
@@ -13,7 +14,10 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 from custom_components.adsb_feeder.api import candidate_data_urls, parse_connectors
 from custom_components.adsb_feeder.const import CONF_DATA_URL, CONF_SCAN_INTERVAL, DOMAIN
 
-from .conftest import DATA, HOST, UNIQUE_ID, fixture, mock_feeder
+from .conftest import DATA, HOST, UNIQUE_ID, agent, fixture, mock_feeder
+
+NEW_HOST = "10.0.0.9"
+NEW_DATA = f"http://{NEW_HOST}/tar1090/data"
 
 
 def test_candidate_urls():
@@ -114,14 +118,96 @@ async def test_reconfigure(
     assert result["reason"] == "reconfigure_successful"
     assert setup_feeder.data[CONF_HOST] == f"http://{HOST}/tar1090/"
 
-    mock_feeder(aioclient_mock, data="http://10.0.0.9/tar1090/data")
-    aioclient_mock.get("http://10.0.0.9:30180/status.json", status=404)
+
+def registry_ids(hass: HomeAssistant, entry: MockConfigEntry) -> tuple[dict, set]:
+    """Return the entry's entities (registry ID -> entity ID) and device IDs."""
+    entities = er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id)
+    devices = dr.async_entries_for_config_entry(dr.async_get(hass), entry.entry_id)
+    return {e.id: e.entity_id for e in entities}, {d.id for d in devices}
+
+
+async def test_reconfigure_new_address(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, setup_feeder: MockConfigEntry
+):
+    """The feeder moved: same entities and device, and its old address is free again."""
+    before = registry_ids(hass, setup_feeder)
+    assert before[0]
+
+    mock_feeder(aioclient_mock, data=NEW_DATA)
+    aioclient_mock.get(f"http://{NEW_HOST}:30180/status.json", json=agent())
     result = await setup_feeder.start_reconfigure_flow(hass)
     result = await hass.config_entries.flow.async_configure(
-        result["flow_id"], {CONF_HOST: "10.0.0.9"}
+        result["flow_id"], {CONF_HOST: NEW_HOST}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reconfigure_successful"
+    assert setup_feeder.data == {CONF_HOST: NEW_HOST, CONF_DATA_URL: NEW_DATA}
+    assert setup_feeder.unique_id == f"{NEW_HOST}/tar1090/data"
+    assert setup_feeder.state is config_entries.ConfigEntryState.LOADED
+    assert registry_ids(hass, setup_feeder) == before
+
+    mock_feeder(aioclient_mock)
+    result = await start(hass, HOST)
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert len(registry_ids(hass, result["result"])[0]) == len(before[0])
+    assert registry_ids(hass, setup_feeder) == before
+
+
+async def test_reconfigure_address_of_other_feeder(
+    hass: HomeAssistant, aioclient_mock: AiohttpClientMocker, setup_feeder: MockConfigEntry
+):
+    MockConfigEntry(
+        domain=DOMAIN,
+        unique_id=f"{NEW_HOST}/tar1090/data",
+        version=2,
+        data={CONF_HOST: NEW_HOST, CONF_DATA_URL: NEW_DATA},
+    ).add_to_hass(hass)
+    mock_feeder(aioclient_mock, data=NEW_DATA)
+    aioclient_mock.get(f"http://{NEW_HOST}:30180/status.json", status=404)
+    result = await setup_feeder.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_HOST: NEW_HOST}
     )
     assert result["type"] is FlowResultType.ABORT
-    assert result["reason"] == "wrong_feeder"
+    assert result["reason"] == "already_configured"
+    assert setup_feeder.data == {CONF_HOST: HOST, CONF_DATA_URL: DATA}
+    assert setup_feeder.unique_id == UNIQUE_ID
+
+
+async def test_migrate_from_version_1(hass: HomeAssistant, aioclient_mock: AiohttpClientMocker):
+    """Entities and device made by v0.1.x are kept, custom entity IDs too."""
+    entry = MockConfigEntry(
+        domain=DOMAIN,
+        title="feeder",
+        unique_id=UNIQUE_ID,
+        version=1,
+        data={CONF_HOST: HOST, CONF_DATA_URL: DATA},
+    )
+    entry.add_to_hass(hass)
+    device = dr.async_get(hass).async_get_or_create(
+        config_entry_id=entry.entry_id, identifiers={(DOMAIN, UNIQUE_ID)}
+    )
+    old = er.async_get(hass).async_get_or_create(
+        "sensor",
+        DOMAIN,
+        f"{UNIQUE_ID}_messages",
+        config_entry=entry,
+        device_id=device.id,
+        suggested_object_id="my_own_name",
+    )
+    mock_feeder(aioclient_mock)
+    assert await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+
+    assert entry.version == 2
+    entities, devices = registry_ids(hass, entry)
+    assert devices == {device.id}
+    assert entities[old.id] == "sensor.my_own_name"
+    assert hass.states.get("sensor.my_own_name").state not in ("unavailable", "unknown")
+    for entity in er.async_entries_for_config_entry(er.async_get(hass), entry.entry_id):
+        assert entity.unique_id.startswith(f"{entry.entry_id}_")
 
 
 async def test_options(hass: HomeAssistant, setup_feeder: MockConfigEntry):

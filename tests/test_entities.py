@@ -13,7 +13,7 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 
 from custom_components.adsb_feeder.const import DOMAIN
 
-from .conftest import UNIQUE_ID, agent, fixture, mock_feeder, stats
+from .conftest import agent, fixture, mock_feeder, stats
 
 
 def state(hass: HomeAssistant, entity_id: str) -> str:
@@ -49,7 +49,7 @@ async def test_device(hass: HomeAssistant, setup_feeder: MockConfigEntry):
     devices = dr.async_entries_for_config_entry(dr.async_get(hass), setup_feeder.entry_id)
     assert len(devices) == 1
     device = devices[0]
-    assert (DOMAIN, UNIQUE_ID) in device.identifiers
+    assert (DOMAIN, setup_feeder.entry_id) in device.identifiers
     assert device.sw_version == "3.16.22"
     assert device.configuration_url == "http://192.168.1.50/tar1090/"
 

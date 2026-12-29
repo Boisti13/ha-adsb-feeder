@@ -74,6 +74,7 @@ def entry(hass: HomeAssistant) -> MockConfigEntry:
         domain=DOMAIN,
         title="feeder",
         unique_id=UNIQUE_ID,
+        version=2,
         data={CONF_HOST: HOST, CONF_DATA_URL: DATA},
     )
     entry.add_to_hass(hass)

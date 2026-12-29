@@ -31,7 +31,7 @@ _LOGGER = logging.getLogger(__name__)
 
 
 def unique_id(data_url: str) -> str:
-    """The feeder's ID: host, port and path of its data folder."""
+    """The entry's ID: host, port and path of the data folder; changes with the address."""
     parts = urlsplit(data_url)
     return f"{parts.netloc.lower()}{parts.path.rstrip('/')}"
 
@@ -45,7 +45,7 @@ def title(data_url: str, data: FeederData) -> str:
 class FeederConfigFlow(ConfigFlow, domain=DOMAIN):
     """Add a feeder."""
 
-    VERSION = 1
+    VERSION = 2
 
     @staticmethod
     @callback
@@ -92,10 +92,14 @@ class FeederConfigFlow(ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             data_url, data, errors = await self._probe(user_input[CONF_HOST])
             if data_url and data:
-                await self.async_set_unique_id(unique_id(data_url))
-                self._abort_if_unique_id_mismatch(reason="wrong_feeder")
+                new_id = unique_id(data_url)
+                other = await self.async_set_unique_id(new_id)
+                if other and other.entry_id != entry.entry_id:
+                    return self.async_abort(reason="already_configured")
                 return self.async_update_reload_and_abort(
-                    entry, data={CONF_HOST: user_input[CONF_HOST], CONF_DATA_URL: data_url}
+                    entry,
+                    unique_id=new_id,
+                    data={CONF_HOST: user_input[CONF_HOST], CONF_DATA_URL: data_url},
                 )
         schema = vol.Schema(
             {

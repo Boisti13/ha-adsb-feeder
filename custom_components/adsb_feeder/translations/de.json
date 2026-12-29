@@ -28,8 +28,7 @@
     },
     "abort": {
       "already_configured": "Dieser Feeder ist schon eingerichtet.",
-      "reconfigure_successful": "Adresse geändert.",
-      "wrong_feeder": "Diese Adresse gehört zu einem anderen Feeder."
+      "reconfigure_successful": "Adresse geändert."
     }
   },
   "options": {
