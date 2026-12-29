@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- In the HACS default catalog since 2026-12-29 (hacs/default#16565): search
+  *ADS-B Feeder* there, no custom repository needed. README install steps
+  and badge updated.
+
 ## v0.1.2 — 2026-12-29
 
 ### Fixed

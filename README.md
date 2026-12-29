@@ -2,7 +2,7 @@
 
 [![Validate](https://github.com/Boisti13/ha-adsb-feeder/actions/workflows/validate.yml/badge.svg)](https://github.com/Boisti13/ha-adsb-feeder/actions/workflows/validate.yml)
 [![Release](https://img.shields.io/github/v/release/Boisti13/ha-adsb-feeder?include_prereleases&sort=semver)](https://github.com/Boisti13/ha-adsb-feeder/releases)
-[![HACS: custom](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz/docs/faq/custom_repositories)
+[![HACS: default](https://img.shields.io/badge/HACS-default-41BDF5.svg)](https://hacs.xyz)
 [![License: MIT](https://img.shields.io/github/license/Boisti13/ha-adsb-feeder)](LICENSE)
 
 A Home Assistant integration for your **ADS-B receiver**: any feeder that
@@ -45,10 +45,9 @@ the computer under it is doing — all as one device.
 
 | Step | |
 |---|---|
-| 1 | HACS → ⋮ → *Custom repositories* → `https://github.com/Boisti13/ha-adsb-feeder`, type *Integration* |
-| 2 | Download **ADS-B Feeder**, restart Home Assistant |
-| 3 | *Settings → Devices & services → Add integration → ADS-B Feeder* |
-| 4 | Enter the feeder's address, e.g. `192.168.1.50`, `feeder.local:8080` or the map's URL |
+| 1 | HACS (the Marketplace in Home Assistant 2026.11 and later): search **ADS-B Feeder**, download it, restart Home Assistant |
+| 2 | *Settings → Devices & services → Add integration → ADS-B Feeder* |
+| 3 | Enter the feeder's address, e.g. `192.168.1.50`, `feeder.local:8080` or the map's URL |
 
 Needs Home Assistant 2025.8 or later. A feeder can be added once per
 readsb.
