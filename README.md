@@ -36,8 +36,10 @@ the computer under it is doing — all as one device.
   **SDR stick**, **CPU temperature and load, memory, disk, Wi-Fi signal,
   last boot**, the Raspberry Pi's **under-voltage and throttling** flags, and
   whether adsb.fi and adsb.lol **see your feed and MLAT**
-- **Local only**: reads the feeder on your network. Reconfigure, poll
-  interval option, diagnostics. English and German.
+- **Local only**: reads the feeder on your network. Poll interval option,
+  diagnostics. English and German.
+- **Feeder got a new address?** *Reconfigure* on the integration's page takes
+  it; entities and history stay.
 
 ## Install
 
